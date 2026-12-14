@@ -22,6 +22,7 @@ way to tell which revision a file really is, since filenames drift.
 |---|---|---|---|---|---|
 | `afr.pdf` | AFR & US 229999 Manual.pdf | GLC99LM Rev_3 | English | 11599061 | 1e5fa3661c72af7d |
 | `bfa.pdf` | BFA & US 229998 Manual.pdf | GT98_LM_Rev 5.1 | English | 1119365 | a4a59350ed42f370 |
+| `bfo.pdf` | BFO_Manual_High Res-No Bleed.pdf | BFO_Rev 1 | English — **downsampled** | 33912149 | 02d1a6ee7b3baf6a |
 | `ceim.pdf` | CEIM Manual.pdf | GLCCEIMLM_Rev 4 | English | 1196645 | eaa3f006e5bda7f1 |
 | `fabr-fr.pdf` | FABR & US 229998 & 229995 Manual (French).pdf | GLCFABRLM02_Rev 5.2 | Français | 6088329 | 4f90bbbf85a56b03 |
 | `fabr.pdf` | FABR & US 229998 & 229995 Manual.pdf | GT9895_LM_Rev 6.1 | English | 7842980 | d57f1c04ea406361 |
@@ -66,6 +67,21 @@ then refresh `BASELINE.json` so the drift check stays clean.
   `... (Urdu).pdf`. **French is now the only translation offered.** All four were
   uploaded to SharePoint by the import; delete them there if they shouldn't be
   kept.
+
+## Derived copies
+
+- **`bfo.pdf`** (Basic Fibre Operator) is **not** byte-identical to SharePoint.
+  The source `BFO_Manual_High Res-No Bleed.pdf` is press artwork: 143.4 MB, with
+  446 images holding 141.9 MB of it and the largest 12521 px across. The portal
+  draws pages to a canvas at screen size, so that resolution is downloaded and
+  discarded, and a learner on mobile data would pay for all of it.
+  75 oversized images were downsampled to 1750 px on the long edge at JPEG
+  quality 82, giving **32.3 MB (77% smaller)** with all 142 pages and the text
+  layer intact. The three most-affected pages were rendered from both files at
+  viewer size and are indistinguishable.
+  To redo it after a revision, see `shrink2.py` in the commit that added this.
+  **Better fix:** ask training for a screen-resolution export, then this becomes
+  an ordinary import and the hash can match again.
 
 ## Flagged for a human check
 

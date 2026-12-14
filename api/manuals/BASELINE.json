@@ -1,6 +1,6 @@
 {
  "folder": "/sites/GravityGH/Gravity GH/Gravity Data/Gravity Training/B Training/Design and Development/Manuals",
- "capturedAt": "2026-09-01T09:05:52Z",
+ "capturedAt": "2026-12-14T12:44:44.576Z",
  "files": [
   {
    "name": "AFR & US 229999 Manual.pdf",
@@ -11,6 +11,11 @@
    "name": "BFA & US 229998 Manual.pdf",
    "bytes": 1119365,
    "modified": "2026-09-01T08:21:58Z"
+  },
+  {
+   "name": "BFO_Manual_High Res-No Bleed.pdf",
+   "bytes": 150403452,
+   "modified": "2026-12-09T10:35:51Z"
   },
   {
    "name": "CEIM Manual.pdf",

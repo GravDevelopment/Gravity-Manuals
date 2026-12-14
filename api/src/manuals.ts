@@ -25,6 +25,7 @@ type LangFiles = Record<string, string>;
 const MANUALS: Record<string, LangFiles> = {
   afr: { en: "afr.pdf" },                                    // GLC99LM Rev_3
   bfa: { en: "bfa.pdf" },                                    // GT98_LM_Rev 5.1
+  bfo: { en: "bfo.pdf" },                                    // BFO_Rev 1 — see SOURCES.md, served copy is downsampled
   ceim: { en: "ceim.pdf" },                                  // GLCCEIMLM_Rev 4
   fabr: {                                                    // GT9895_LM_Rev 6.1
     en: "fabr.pdf",
@@ -71,6 +72,8 @@ const COURSE_MANUAL: Record<string, keyof typeof MANUALS> = {
   "Basic Fall Arrest": "bfa",
   "Basic Fall Arrest (Int.)": "bfa",
   "Basic Fall Arrest (Mines)": "bfa",
+
+  "Basic Fibre Operator": "bfo",
 
   "Climbing Equipment Inspection and Management": "ceim",
 
